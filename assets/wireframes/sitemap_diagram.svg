@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" width="100%" height="100%">
+  <defs>
+    <!-- Arrow marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#889bb0" />
+    </marker>
+    <!-- Card gradients -->
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f" />
+      <stop offset="100%" stop-color="#0f2847" />
+    </linearGradient>
+    <linearGradient id="storageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#162e2d" />
+      <stop offset="100%" stop-color="#0d1f1e" />
+    </linearGradient>
+    <linearGradient id="logicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101924" />
+      <stop offset="100%" stop-color="#1a2635" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="#0a1118" rx="15" />
+
+  <!-- Diagram Title -->
+  <text x="530" y="40" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="24" font-weight="bold" fill="#f4a261">TRAVELNEST - SITE MAP &amp; DATA FLOW DIAGRAM</text>
+  <text x="530" y="62" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#889bb0">Model of page routing, localStorage pipelines, and PWA caches</text>
+
+  <!-- 1. Entry & SW Cache Nodes -->
+  <g id="entry-nodes" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">
+    <!-- User Visitor -->
+    <rect x="460" y="95" width="140" height="35" rx="6" fill="#f8fafc" stroke="#f4a261" stroke-width="2" />
+    <text x="530" y="116" text-anchor="middle" font-weight="700" fill="#0a1118">User Visitor</text>
+    
+    <!-- PWA Service Worker -->
+    <rect x="420" y="165" width="220" height="40" rx="8" fill="#2a9d8f" />
+    <text x="530" y="184" text-anchor="middle" font-weight="700" fill="#ffffff">sw.js (PWA Service Worker)</text>
+    <text x="530" y="198" text-anchor="middle" font-size="10" fill="#e6f6f4">Precaches assets &amp; loads offline</text>
+  </g>
+
+  <!-- Connectors User -> SW -->
+  <line x1="530" y1="130" x2="530" y2="165" stroke="#889bb0" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- 2. Web Pages Row (Y=250) -->
+  <g id="pages-row" font-family="'Outfit', sans-serif" font-size="13" font-weight="bold" fill="#ffffff">
+    <!-- index.html -->
+    <rect x="20" y="250" width="140" height="45" rx="8" fill="url(#pageGrad)" stroke="#1a2635" />
+    <text x="90" y="277" text-anchor="middle">1. Home Page</text>
+
+    <!-- explorer.html -->
+    <rect x="190" y="250" width="140" height="45" rx="8" fill="url(#pageGrad)" stroke="#1a2635" />
+    <text x="260" y="277" text-anchor="middle">2. Explorer</text>
+
+    <!-- budget.html -->
+    <rect x="360" y="250" width="140" height="45" rx="8" fill="url(#pageGrad)" stroke="#1a2635" />
+    <text x="430" y="277" text-anchor="middle">3. Budget Planner</text>
+
+    <!-- generator.html -->
+    <rect x="530" y="250" width="140" height="45" rx="8" fill="url(#pageGrad)" stroke="#1a2635" />
+    <text x="600" y="277" text-anchor="middle">4. Trip Generator</text>
+
+    <!-- mood.html -->
+    <rect x="700" y="250" width="140" height="45" rx="8" fill="url(#pageGrad)" stroke="#1a2635" />
+    <text x="770" y="277" text-anchor="middle">5. Travel Mood</text>
+
+    <!-- support.html -->
+    <rect x="870" y="250" width="140" height="45" rx="8" fill="url(#pageGrad)" stroke="#1a2635" />
+    <text x="940" y="277" text-anchor="middle">6. Support &amp; FAQ</text>
+  </g>
+
+  <!-- Connectors SW -> Pages -->
+  <path d="M 530 205 L 530 225 L 90 225 L 90 250" fill="none" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 530 205 L 530 225 L 260 225 L 260 250" fill="none" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 530 205 L 530 225 L 430 225 L 430 250" fill="none" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 530 205 L 530 225 L 600 225 L 600 250" fill="none" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 530 205 L 530 225 L 770 225 L 770 250" fill="none" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 530 205 L 530 225 L 940 225 L 940 250" fill="none" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- 3. Local Controllers & Features Row (Y=350) -->
+  <g id="logic-row" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#cbd5e1">
+    <!-- Home logic -->
+    <rect x="20" y="340" width="140" height="90" rx="6" fill="url(#logicGrad)" stroke="#1a2635" />
+    <text x="90" y="362" text-anchor="middle" font-weight="700" fill="#f4a261">js/home.js</text>
+    <text x="90" y="385" text-anchor="middle">Quotes Carousel</text>
+    <text x="90" y="402" text-anchor="middle">Daily match cards</text>
+    <text x="90" y="419" text-anchor="middle">Details modal</text>
+
+    <!-- Explorer logic -->
+    <rect x="190" y="340" width="140" height="90" rx="6" fill="url(#logicGrad)" stroke="#1a2635" />
+    <text x="260" y="362" text-anchor="middle" font-weight="700" fill="#f4a261">js/explorer.js</text>
+    <text x="260" y="385" text-anchor="middle">Text search inputs</text>
+    <text x="260" y="402" text-anchor="middle">Dropdown filters</text>
+    <text x="260" y="419" text-anchor="middle">Pricing details table</text>
+
+    <!-- Budget logic -->
+    <rect x="360" y="340" width="140" height="90" rx="6" fill="url(#logicGrad)" stroke="#1a2635" />
+    <text x="430" y="362" text-anchor="middle" font-weight="700" fill="#f4a261">js/budget.js</text>
+    <text x="430" y="385" text-anchor="middle">Cost calculations</text>
+    <text x="430" y="402" text-anchor="middle">Adequacy gauges</text>
+    <text x="430" y="419" text-anchor="middle">Numerical counter</text>
+
+    <!-- Generator logic -->
+    <rect x="530" y="340" width="140" height="90" rx="6" fill="url(#logicGrad)" stroke="#1a2635" />
+    <text x="600" y="362" text-anchor="middle" font-weight="700" fill="#f4a261">js/generator.js</text>
+    <text x="600" y="385" text-anchor="middle">Vibe random filter</text>
+    <text x="600" y="402" text-anchor="middle">CSS translation slot</text>
+    <text x="600" y="419" text-anchor="middle">Wishlist displays</text>
+
+    <!-- Mood logic -->
+    <rect x="700" y="340" width="140" height="90" rx="6" fill="url(#logicGrad)" stroke="#1a2635" />
+    <text x="770" y="362" text-anchor="middle" font-weight="700" fill="#f4a261">js/mood.js</text>
+    <text x="770" y="385" text-anchor="middle">Oscillators wave synths</text>
+    <text x="770" y="402" text-anchor="middle">Audio equalizer loops</text>
+    <text x="770" y="419" text-anchor="middle">Tracker checklist</text>
+
+    <!-- Support logic -->
+    <rect x="870" y="340" width="140" height="90" rx="6" fill="url(#logicGrad)" stroke="#1a2635" />
+    <text x="940" y="362" text-anchor="middle" font-weight="700" fill="#f4a261">js/support.js</text>
+    <text x="940" y="385" text-anchor="middle">Form inputs checker</text>
+    <text x="940" y="402" text-anchor="middle">Error label toggle</text>
+    <text x="940" y="419" text-anchor="middle">FAQ sliding heights</text>
+  </g>
+
+  <!-- Connectors Pages -> Controllers -->
+  <line x1="90" y1="295" x2="90" y2="340" stroke="#889bb0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)" />
+  <line x1="260" y1="295" x2="260" y2="340" stroke="#889bb0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)" />
+  <line x1="430" y1="295" x2="430" y2="340" stroke="#889bb0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)" />
+  <line x1="600" y1="295" x2="600" y2="340" stroke="#889bb0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)" />
+  <line x1="770" y1="295" x2="770" y2="340" stroke="#889bb0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)" />
+  <line x1="940" y1="295" x2="940" y2="340" stroke="#889bb0" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)" />
+
+  <!-- 4. Shared localStorage Cache Layer (Y=520) -->
+  <g id="storage-layer" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="bold" fill="#2a9d8f">
+    <rect x="20" y="520" width="1020" height="30" rx="6" fill="#0d1b2a" stroke="#2a9d8f" stroke-width="1" />
+    <text x="530" y="540" text-anchor="middle" font-size="11" letter-spacing="1">js/shared.js - TravelStorage Local Cache Wrapper</text>
+  </g>
+
+  <!-- Connectors Controllers -> Cache Layer -->
+  <line x1="90" y1="430" x2="90" y2="520" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="430" y1="430" x2="430" y2="520" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="600" y1="430" x2="600" y2="520" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="770" y1="430" x2="770" y2="520" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="940" y1="430" x2="940" y2="520" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- 5. Databases & Storage Row (Y=600) -->
+  <g id="database-row" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#889bb0">
+    <!-- Newsletter DB -->
+    <rect x="20" y="600" width="160" height="40" rx="6" fill="url(#storageGrad)" stroke="#2a9d8f" />
+    <text x="100" y="618" text-anchor="middle" font-weight="700" fill="#2a9d8f">localStorage</text>
+    <text x="100" y="632" text-anchor="middle" font-size="10">subscribed_emails</text>
+
+    <!-- JS Dest Object -->
+    <rect x="200" y="600" width="150" height="40" rx="6" fill="#1b263b" stroke="#f4a261" />
+    <text x="275" y="618" text-anchor="middle" font-weight="700" fill="#f4a261">JS Memory DB</text>
+    <text x="275" y="632" text-anchor="middle" font-size="10" fill="#cbd5e1">destinationsData []</text>
+
+    <!-- Budgets DB -->
+    <rect x="370" y="600" width="160" height="40" rx="6" fill="url(#storageGrad)" stroke="#2a9d8f" />
+    <text x="450" y="618" text-anchor="middle" font-weight="700" fill="#2a9d8f">localStorage</text>
+    <text x="450" y="632" text-anchor="middle" font-size="10">saved_budgets []</text>
+
+    <!-- Wishlist DB -->
+    <rect x="540" y="600" width="160" height="40" rx="6" fill="url(#storageGrad)" stroke="#2a9d8f" />
+    <text x="620" y="618" text-anchor="middle" font-weight="700" fill="#2a9d8f">localStorage</text>
+    <text x="620" y="632" text-anchor="middle" font-size="10">wishlist_destinations []</text>
+
+    <!-- Tracker DB -->
+    <rect x="710" y="600" width="160" height="40" rx="6" fill="url(#storageGrad)" stroke="#2a9d8f" />
+    <text x="790" y="618" text-anchor="middle" font-weight="700" fill="#2a9d8f">localStorage</text>
+    <text x="790" y="632" text-anchor="middle" font-size="10">tracker_states {}</text>
+
+    <!-- Feedback DB -->
+    <rect x="880" y="600" width="160" height="40" rx="6" fill="url(#storageGrad)" stroke="#2a9d8f" />
+    <text x="960" y="618" text-anchor="middle" font-weight="700" fill="#2a9d8f">localStorage</text>
+    <text x="960" y="632" text-anchor="middle" font-size="10">feedback_submissions []</text>
+  </g>
+
+  <!-- Connectors Cache Layer -> Databases -->
+  <line x1="100" y1="550" x2="100" y2="600" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="450" y1="550" x2="450" y2="600" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="620" y1="550" x2="620" y2="600" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="790" y1="550" x2="790" y2="600" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="960" y1="550" x2="960" y2="600" stroke="#2a9d8f" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Connector JS DB -> Controller -->
+  <path d="M 275 600 L 275 480 L 140 480 L 140 420 L 190 420" fill="none" stroke="#f4a261" stroke-width="1.2" stroke-dasharray="2,2" marker-end="url(#arrow)" />
+  <path d="M 275 480 L 275 425 A 5 5 0 0 1 270 420 L 260 420" fill="none" stroke="#f4a261" stroke-width="1.2" stroke-dasharray="2,2" marker-end="url(#arrow)" />
+</svg>

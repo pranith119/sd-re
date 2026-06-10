@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Have questions or feedback about TravelNest? Submit our support form or search our frequently asked questions (FAQs) in our interactive accordion.">
+  <meta name="theme-color" content="#0d2847">
+  <title>Feedback & Support - TravelNest</title>
+  
+  <!-- Favicon and PWA -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header class="header" id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/>
+        </svg>
+        Travel<span>Nest</span>
+      </a>
+      
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="explorer.html" id="nav-explorer">Explorer</a></li>
+          <li><a href="budget.html" id="nav-budget">Budget Planner</a></li>
+          <li><a href="generator.html" id="nav-generator">Trip Generator</a></li>
+          <li><a href="mood.html" id="nav-mood">Travel Mood</a></li>
+          <li><a href="support.html" id="nav-support">Help & Support</a></li>
+        </ul>
+      </nav>
+      
+      <button class="hamburger" aria-expanded="false" aria-label="Toggle Navigation menu" id="hamburger-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Section Title -->
+      <div class="section-title">
+        <h2>Feedback & Support</h2>
+        <p>We value your thoughts. Reach out using our secure feedback form, or browse our FAQ accordion below to find quick answers.</p>
+      </div>
+
+      <!-- Support Page Layout -->
+      <div class="feedback-layout">
+        
+        <!-- Contact Form Card -->
+        <section class="card feedback-card" aria-label="Feedback Submission Form">
+          <h3>Submit Feedback</h3>
+          <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Have general feedback or need assistance? Fill out this form and we'll log it instantly.</p>
+          
+          <form id="support-feedback-form" novalidate>
+            
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="support-name">Your Full Name</label>
+              <input type="text" id="support-name" class="form-input" placeholder="e.g. John Doe" required aria-label="Enter your full name">
+              <span class="form-error" id="name-error" style="display: none;" role="alert"></span>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label for="support-email">Email Address</label>
+              <input type="email" id="support-email" class="form-input" placeholder="e.g. john@example.com" required aria-label="Enter your email address">
+              <span class="form-error" id="email-error" style="display: none;" role="alert"></span>
+            </div>
+
+            <!-- Feedback Message -->
+            <div class="form-group">
+              <label for="support-message">Your Message</label>
+              <textarea id="support-message" class="form-input" rows="5" placeholder="Tell us how we can help you..." required style="resize: vertical;" aria-label="Enter feedback or query message"></textarea>
+              <span class="form-error" id="message-error" style="display: none;" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="feedback-submit-btn">Send Message</button>
+          </form>
+        </section>
+
+        <!-- Accordion FAQ Column -->
+        <section class="faq-section" aria-label="Frequently Asked Questions">
+          <h3>Frequently Asked Questions</h3>
+          
+          <div class="accordion-container">
+            
+            <!-- FAQ 1 -->
+            <div class="accordion-item">
+              <button class="accordion-header" aria-expanded="false" aria-controls="faq-ans-1">
+                <span>What is TravelNest?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" id="faq-ans-1">
+                <p>TravelNest is a fully responsive multi-page travel companion designed for planning, budgeting, exploring destinations, and tracking travel inspiration. It operates offline as a Progressive Web App (PWA).</p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="accordion-item">
+              <button class="accordion-header" aria-expanded="false" aria-controls="faq-ans-2">
+                <span>How does the Destination of the Day work?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" id="faq-ans-2">
+                <p>Our algorithm uses date-based logic to select a featured destination from our database daily. This ensures all visitors see the same consistent inspiring spot for the duration of that calendar day.</p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="accordion-item">
+              <button class="accordion-header" aria-expanded="false" aria-controls="faq-ans-3">
+                <span>Where is my personal travel data stored?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" id="faq-ans-3">
+                <p>All saved itineraries, newsletter emails, destination wishlists, explored checklists, and feedback queries are stored directly inside your browser using the HTML5 localStorage API. It is 100% private to you.</p>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="accordion-item">
+              <button class="accordion-header" aria-expanded="false" aria-controls="faq-ans-4">
+                <span>Does this application work without internet?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" id="faq-ans-4">
+                <p>Yes! Thanks to a registered service worker cache, all layouts, styles, logic pages, and generated media assets are cached locally. You can access TravelNest completely offline.</p>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="accordion-item">
+              <button class="accordion-header" aria-expanded="false" aria-controls="faq-ans-5">
+                <span>How are ambient sounds generated?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" id="faq-ans-5">
+                <p>Ambient noises (waves, wind gusts, and city rumbles) are synthesized dynamically in real-time using the Web Audio API. By avoiding large static .mp3 files, the app loads instantly, uses almost zero network data, and stays offline capable.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <h3>TravelNest</h3>
+        <p>A web-based interactive planning platform designed to make travel inspiration, budgeting, and mood curation stress-free.</p>
+        <p>&copy; 2026 TravelNest Inc. Built for COMP40053 Assignment.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Destination Explorer</a></li>
+          <li><a href="budget.html">Trip Budget Planner</a></li>
+          <li><a href="generator.html">Random Trip Generator</a></li>
+          <li><a href="mood.html">Travel Mood & Ambient</a></li>
+          <li><a href="support.html">Feedback & FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Weekly Travel Inspiration</h4>
+        <p>Subscribe to receive curated destination highlights and smart travel tips. No spam, unsubscribe anytime.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" aria-label="Email address for newsletter" required id="newsletter-email">
+          <button type="submit" id="newsletter-submit-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Responsive multi-page PWA demo. HTML5 / CSS3 / ES6 vanilla web standards apply.</p>
+      <p>Designed with HSL palette styling & custom Web Audio synthesizers.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

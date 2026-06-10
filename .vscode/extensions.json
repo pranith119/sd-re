@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "ritwickdey.liveserver",
+    "esbenp.prettier-vscode",
+    "PKief.material-icon-theme",
+    "formulahendry.auto-rename-tag",
+    "formulahendry.auto-close-tag",
+    "pranaygp.vscode-css-peek",
+    "zignd.html-css-class-completion",
+    "dbaeumer.vscode-eslint",
+    "christian-kohler.path-intellisense",
+    "aaron-bond.better-comments",
+    "naumovs.color-highlight",
+    "ms-vscode.live-server"
+  ]
+}

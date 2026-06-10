@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate and evaluate your trip expenses with our Trip Budget Planner. Compare daily allowances, check status tiers, and save itineraries to local history.">
+  <meta name="theme-color" content="#0d2847">
+  <title>Trip Budget Planner - TravelNest</title>
+  
+  <!-- Favicon and PWA -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header class="header" id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/>
+        </svg>
+        Travel<span>Nest</span>
+      </a>
+      
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="explorer.html" id="nav-explorer">Explorer</a></li>
+          <li><a href="budget.html" id="nav-budget">Budget Planner</a></li>
+          <li><a href="generator.html" id="nav-generator">Trip Generator</a></li>
+          <li><a href="mood.html" id="nav-mood">Travel Mood</a></li>
+          <li><a href="support.html" id="nav-support">Help & Support</a></li>
+        </ul>
+      </nav>
+      
+      <button class="hamburger" aria-expanded="false" aria-label="Toggle Navigation menu" id="hamburger-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Section Title -->
+      <div class="section-title">
+        <h2>Trip Budget Planner</h2>
+        <p>Estimate your journey expenses. Input your destination, duration, and target daily allowance to gauge your budget adequacy.</p>
+      </div>
+
+      <!-- Planner Layout -->
+      <div class="budget-layout">
+        
+        <!-- Budget Form Card -->
+        <section class="card budget-calc-card" aria-label="Calculate Budget Form">
+          <h3>Budget Calculator</h3>
+          <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Input your details to estimate total costs and see your budget category status.</p>
+          
+          <form id="budget-planner-form" class="budget-form">
+            
+            <!-- Destination Dropdown -->
+            <div class="form-group">
+              <label for="budget-destination">Where are you going?</label>
+              <select id="budget-destination" class="form-input" required aria-label="Select destination for budget planning">
+                <option value="" disabled selected>Select a destination...</option>
+                <!-- Populated dynamically via JS -->
+              </select>
+            </div>
+
+            <!-- Number of Days Input -->
+            <div class="form-group">
+              <label for="budget-days">Trip Duration (Days)</label>
+              <input type="number" id="budget-days" class="form-input" min="1" max="180" placeholder="e.g. 7" required aria-label="Number of days for travel">
+            </div>
+
+            <!-- Daily Budget (USD) -->
+            <div class="form-group">
+              <label for="budget-daily">Target Daily Budget (USD)</label>
+              <input type="number" id="budget-daily" class="form-input" min="5" max="10000" placeholder="e.g. 100" required aria-label="Target daily budget in US dollars">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="calc-submit-btn">Calculate Trip Cost</button>
+          </form>
+        </section>
+
+        <!-- Calculation Outputs Card -->
+        <section id="budget-results-container" class="budget-results" aria-live="polite" aria-label="Budget calculation results">
+          <div class="result-total">
+            <label>Estimated Total Cost</label>
+            <div class="counter-val">$<span id="counter-total">0</span></div>
+          </div>
+
+          <!-- Budget Tier Rating Box -->
+          <div class="budget-tier-box" id="budget-status-box">
+            <div class="tier-title" id="budget-status-title">Evaluating...</div>
+            <div class="tier-desc" id="budget-status-desc">Analyzing daily rates for this destination.</div>
+          </div>
+
+          <!-- Progress Bar/Meter -->
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Budget Adequacy</span>
+              <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-bar" id="adequacy-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="budget-actions">
+            <button class="btn btn-secondary" id="save-budget-btn">Save Trip Plan</button>
+            <button class="btn btn-outline" type="button" id="reset-budget-btn">Reset Form</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Historical Saved Budgets Section -->
+      <section class="saved-budgets-section" id="saved-budgets-history">
+        <h3 style="border-bottom: 2px solid var(--color-card-border); padding-bottom: 0.5rem;">My Saved Itineraries & Budgets</h3>
+        <div class="saved-budgets-grid" id="saved-budgets-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <h3>TravelNest</h3>
+        <p>A web-based interactive planning platform designed to make travel inspiration, budgeting, and mood curation stress-free.</p>
+        <p>&copy; 2026 TravelNest Inc. Built for COMP40053 Assignment.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Destination Explorer</a></li>
+          <li><a href="budget.html">Trip Budget Planner</a></li>
+          <li><a href="generator.html">Random Trip Generator</a></li>
+          <li><a href="mood.html">Travel Mood & Ambient</a></li>
+          <li><a href="support.html">Feedback & FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Weekly Travel Inspiration</h4>
+        <p>Subscribe to receive curated destination highlights and smart travel tips. No spam, unsubscribe anytime.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" aria-label="Email address for newsletter" required id="newsletter-email">
+          <button type="submit" id="newsletter-submit-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Responsive multi-page PWA demo. HTML5 / CSS3 / ES6 vanilla web standards apply.</p>
+      <p>Designed with HSL palette styling & custom Web Audio synthesizers.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

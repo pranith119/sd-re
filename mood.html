@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set your travel mood using our ambient sound generator (synthesized waves, forest breeze, city hum). Track places you have visited or plan to visit.">
+  <meta name="theme-color" content="#0d2847">
+  <title>Travel Mood & Tracker - TravelNest</title>
+  
+  <!-- Favicon and PWA -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header class="header" id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/>
+        </svg>
+        Travel<span>Nest</span>
+      </a>
+      
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="explorer.html" id="nav-explorer">Explorer</a></li>
+          <li><a href="budget.html" id="nav-budget">Budget Planner</a></li>
+          <li><a href="generator.html" id="nav-generator">Trip Generator</a></li>
+          <li><a href="mood.html" id="nav-mood">Travel Mood</a></li>
+          <li><a href="support.html" id="nav-support">Help & Support</a></li>
+        </ul>
+      </nav>
+      
+      <button class="hamburger" aria-expanded="false" aria-label="Toggle Navigation menu" id="hamburger-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Section Title -->
+      <div class="section-title">
+        <h2>Travel Mood & Tracker</h2>
+        <p>Immerse yourself in travel vibes. Listen to soothing synthesized travel ambiances and tick off destinations you have explored or plan to visit.</p>
+      </div>
+
+      <!-- Mood Page Layout -->
+      <div class="mood-layout">
+        
+        <!-- Sound Board Card -->
+        <section class="card sound-board-card" aria-label="Ambient Audio Player Board">
+          <h3>Ambient Travel Sounds</h3>
+          <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Synthesized live in your browser using the Web Audio API. Peaceful, loopable, and runs offline.</p>
+          
+          <div class="sound-grid">
+            
+            <!-- Beach Sound Row -->
+            <div class="sound-control-row" id="beach-sound-row">
+              <div class="sound-info">
+                <button class="sound-icon-btn" id="beach-play-btn" aria-label="Play beach waves ambient noise">🏖</button>
+                <div class="sound-details">
+                  <h4>Sunny Beach Waves</h4>
+                  <p>Soothing rhythmic waves crashing on a tropical shoreline.</p>
+                </div>
+              </div>
+              <div class="eq-container" aria-hidden="true">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+              </div>
+            </div>
+
+            <!-- Forest Sound Row -->
+            <div class="sound-control-row" id="forest-sound-row">
+              <div class="sound-info">
+                <button class="sound-icon-btn" id="forest-play-btn" aria-label="Play forest wind ambient noise">🌲</button>
+                <div class="sound-details">
+                  <h4>Whispering Forest</h4>
+                  <p>Rustling green leaves, gentle wind, and faint wind chimes.</p>
+                </div>
+              </div>
+              <div class="eq-container" aria-hidden="true">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+              </div>
+            </div>
+
+            <!-- City Sound Row -->
+            <div class="sound-control-row" id="city-sound-row">
+              <div class="sound-info">
+                <button class="sound-icon-btn" id="city-play-btn" aria-label="Play city hum ambient noise">🌆</button>
+                <div class="sound-details">
+                  <h4>Cosmopolitan City Hum</h4>
+                  <p>A soft low-frequency rumble representing far-off urban energy.</p>
+                </div>
+              </div>
+              <div class="eq-container" aria-hidden="true">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+              </div>
+            </div>
+
+          </div>
+          
+          <div style="margin-top: 1.5rem; text-align: center;">
+            <p style="font-size: 0.8rem; color: var(--color-text-muted);">Note: Ambient sounds will stop automatically when you close this page.</p>
+          </div>
+        </section>
+
+        <!-- Travel Tracker Checklist Card -->
+        <section class="card tracker-card" aria-label="Travel Tracker Dashboard">
+          <h3>My Explored Destinations</h3>
+          <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Track places you have conquered or saved to your wanderlust map.</p>
+          
+          <!-- Tracker Metrics Dashboard -->
+          <div class="tracker-dashboard">
+            <div class="tracker-metric">
+              <h4 id="tracker-stats-visited">0 / 12</h4>
+              <p>Visited</p>
+            </div>
+            <div class="tracker-metric">
+              <h4 id="tracker-stats-planned">0 / 12</h4>
+              <p>Planned</p>
+            </div>
+            <div class="tracker-metric">
+              <h4 id="tracker-stats-percent">0%</h4>
+              <p>World Conquered</p>
+            </div>
+          </div>
+
+          <!-- Explored Destinations Checklist -->
+          <div class="tracker-list-container" id="tracker-checklist-wrapper">
+            <!-- Populated dynamically via mood.js -->
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <h3>TravelNest</h3>
+        <p>A web-based interactive planning platform designed to make travel inspiration, budgeting, and mood curation stress-free.</p>
+        <p>&copy; 2026 TravelNest Inc. Built for COMP40053 Assignment.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Destination Explorer</a></li>
+          <li><a href="budget.html">Trip Budget Planner</a></li>
+          <li><a href="generator.html">Random Trip Generator</a></li>
+          <li><a href="mood.html">Travel Mood & Ambient</a></li>
+          <li><a href="support.html">Feedback & FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Weekly Travel Inspiration</h4>
+        <p>Subscribe to receive curated destination highlights and smart travel tips. No spam, unsubscribe anytime.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" aria-label="Email address for newsletter" required id="newsletter-email">
+          <button type="submit" id="newsletter-submit-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Responsive multi-page PWA demo. HTML5 / CSS3 / ES6 vanilla web standards apply.</p>
+      <p>Designed with HSL palette styling & custom Web Audio synthesizers.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/mood.js"></script>
+</body>
+</html>

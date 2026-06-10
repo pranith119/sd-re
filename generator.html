@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stuck in a planning rut? Try our Random Trip Generator! Pick a travel style and budget level, and let our animated slot machine suggest your next dream escape.">
+  <meta name="theme-color" content="#0d2847">
+  <title>Random Trip Generator - TravelNest</title>
+  
+  <!-- Favicon and PWA -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header class="header" id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/>
+        </svg>
+        Travel<span>Nest</span>
+      </a>
+      
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="explorer.html" id="nav-explorer">Explorer</a></li>
+          <li><a href="budget.html" id="nav-budget">Budget Planner</a></li>
+          <li><a href="generator.html" id="nav-generator">Trip Generator</a></li>
+          <li><a href="mood.html" id="nav-mood">Travel Mood</a></li>
+          <li><a href="support.html" id="nav-support">Help & Support</a></li>
+        </ul>
+      </nav>
+      
+      <button class="hamburger" aria-expanded="false" aria-label="Toggle Navigation menu" id="hamburger-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Section Title -->
+      <div class="section-title">
+        <h2>Random Trip Generator</h2>
+        <p>Can't decide where to go? Select your preferences, hit the button, and let our animated shuffler match you with a surprise destination!</p>
+      </div>
+
+      <!-- Generator Page Layout -->
+      <div class="generator-layout">
+        
+        <!-- Filter Controls Area -->
+        <div class="generator-controls-container">
+          <section class="card generator-card" aria-label="Generator Preferences Form">
+            <h3>Configure Your Vibe</h3>
+            <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Select your preferred travel style and budget comfort zone to narrow our pool of spots.</p>
+            
+            <form id="generator-form" class="generator-form">
+              <!-- Travel Type Dropdown -->
+              <div class="form-group">
+                <label for="gen-type">Travel Type (Vibe)</label>
+                <select id="gen-type" class="form-input" aria-label="Select preferred travel style">
+                  <option value="all">Any Travel Vibe</option>
+                  <option value="adventure">Adventure (Action & Trekking)</option>
+                  <option value="relaxation">Relaxation (Beaches & Resorts)</option>
+                  <option value="cultural">Cultural (History, Food & Cities)</option>
+                  <option value="nature">Nature (Scenery & Wildlife)</option>
+                </select>
+              </div>
+
+              <!-- Budget Range Dropdown -->
+              <div class="form-group">
+                <label for="gen-budget">Budget Class</label>
+                <select id="gen-budget" class="form-input" aria-label="Select preferred budget tier">
+                  <option value="all">Any Budget Tier</option>
+                  <option value="low">Low (Value Explorer)</option>
+                  <option value="medium">Medium (Moderate Traveler)</option>
+                  <option value="high">High (Premium Luxury)</option>
+                </select>
+              </div>
+
+              <!-- CTA Trigger Button -->
+              <div class="generator-cta-wrapper">
+                <button type="submit" class="btn btn-secondary surprise-btn" id="surprise-trigger-btn">
+                  <span>✨ Surprise Me Again!</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Animated Slot-Machine Wheel Container -->
+          <div class="shuffle-container" id="slot-machine-container" aria-live="assertive" aria-label="Selecting surprise destination">
+            <div class="shuffle-indicator" aria-hidden="true"></div>
+            <div class="shuffle-belt" id="slot-machine-belt">
+              <!-- Item blocks loaded during shuffle in JS -->
+            </div>
+          </div>
+
+          <!-- Matching Suggestion Result Card -->
+          <section class="generator-result" id="generator-result-card" aria-live="polite" aria-label="Surprise destination match">
+            <div style="margin: 2rem 0 1rem 0;">
+              <h3>🎉 Your Destination Match!</h3>
+            </div>
+            
+            <!-- Result Destination Card wrapper -->
+            <div class="card dest-card" id="match-card-content">
+              <!-- Populated dynamically via generator.js -->
+            </div>
+
+            <!-- Card Actions -->
+            <div class="result-card-actions">
+              <button class="btn btn-primary" id="save-wishlist-btn">Add to Wishlist</button>
+              <a href="#" class="btn btn-outline" id="match-view-details-link">View Pricing & Details</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Wishlist Sidebar Column -->
+        <aside class="wishlist-card" id="wishlist-sidebar-container">
+          <h3>My Inspiration Wishlist</h3>
+          <p style="color: var(--color-text-muted); font-size: 0.85rem;">Save your randomly generated destinations here. Persisted in your browser cache.</p>
+          
+          <div class="wishlist-list" id="wishlist-list-container">
+            <!-- Loaded dynamically via generator.js -->
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <h3>TravelNest</h3>
+        <p>A web-based interactive planning platform designed to make travel inspiration, budgeting, and mood curation stress-free.</p>
+        <p>&copy; 2026 TravelNest Inc. Built for COMP40053 Assignment.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explorer.html">Destination Explorer</a></li>
+          <li><a href="budget.html">Trip Budget Planner</a></li>
+          <li><a href="generator.html">Random Trip Generator</a></li>
+          <li><a href="mood.html">Travel Mood & Ambient</a></li>
+          <li><a href="support.html">Feedback & FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Weekly Travel Inspiration</h4>
+        <p>Subscribe to receive curated destination highlights and smart travel tips. No spam, unsubscribe anytime.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" aria-label="Email address for newsletter" required id="newsletter-email">
+          <button type="submit" id="newsletter-submit-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Responsive multi-page PWA demo. HTML5 / CSS3 / ES6 vanilla web standards apply.</p>
+      <p>Designed with HSL palette styling & custom Web Audio synthesizers.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/generator.js"></script>
+</body>
+</html>
